@@ -1,0 +1,10 @@
+{
+  "description": "Aureon AI delivers advanced financial intelligence and forecasting for crypto, forex, stocks, and more, empowering traders with AI-driven insights and analytics.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
