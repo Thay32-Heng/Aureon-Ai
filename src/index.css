@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Backgrounds ── */
+  --color-bg-base:      #080B12;   /* Page canvas */
+  --color-bg-primary:   #0D121B;   /* Main surface */
+  --color-bg-secondary: #111823;   /* Secondary surface */
+  --color-bg-elevated:  #151D29;   /* Cards, panels */
+  --color-bg-overlay:   #1A2535;   /* Tooltips, popovers */
+
+  /* ── Borders ── */
+  --color-border:        #202A38;  /* Standard border */
+  --color-border-subtle: #1A2230;  /* Hairline / dividers */
+  --color-border-strong: #2C3A4E;  /* Hover border */
+
+  /* ── Primary ── */
+  --color-blue:         #5B8CFF;
+  --color-blue-bright:  #7BA3FF;
+  --color-blue-dim:     #3D6AE8;
+  --color-blue-muted:   rgba(91,140,255,0.12);
+
+  /* ── Signal colors ── */
+  --color-bull:         #16C784;   /* Bullish / Long / Positive */
+  --color-bull-dim:     #0FA368;
+  --color-bull-muted:   rgba(22,199,132,0.12);
+
+  --color-bear:         #EA3943;   /* Bearish / Short / Negative */
+  --color-bear-dim:     #C82D36;
+  --color-bear-muted:   rgba(234,57,67,0.12);
+
+  --color-warn:         #F5A524;   /* Warning / Medium risk */
+  --color-warn-dim:     #D4891A;
+  --color-warn-muted:   rgba(245,165,36,0.12);
+
+  --color-extreme:      #FF4D00;   /* Extreme risk */
+  --color-extreme-muted: rgba(255,77,0,0.12);
+
+  /* ── Neutral ── */
+  --color-neutral:      #8B98A9;
+
+  /* ── Text ── */
+  --color-text-1:       #F5F7FA;   /* Primary text */
+  --color-text-2:       #9AA7B8;   /* Secondary text */
+  --color-text-3:       #657286;   /* Muted / disabled */
+  --color-text-4:       #3E4E61;   /* Placeholder */
+
+  /* ── Chart palette ── */
+  --color-chart-1:      #5B8CFF;
+  --color-chart-2:      #A855F7;
+  --color-chart-3:      #16C784;
+  --color-chart-4:      #F5A524;
+  --color-chart-5:      #EA3943;
+  --color-chart-6:      #22D3EE;
+  --color-chart-7:      #FFD700;
+  --color-chart-8:      #76B900;
+
+  /* ── Shadow levels (used in CSS vars below) ── */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+  --shadow-xl:  0 20px 60px rgba(0,0,0,0.7);
+  --shadow-focus: 0 0 0 3px rgba(91,140,255,0.4);
+
+  /* ── Radius ── */
+  --radius-xs:  4px;
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  18px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── Animation ── */
+  --duration-fast:   100ms;
+  --duration-base:   150ms;
+  --duration-slow:   250ms;
+  --ease-standard:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────────── */
+
+.font-mono,
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Financial value hierarchy */
+.price-hero   { font-family: var(--font-mono); font-size: 32px; font-weight: 700; letter-spacing: -0.5px; }
+.price-large  { font-family: var(--font-mono); font-size: 20px; font-weight: 600; }
+.price-medium { font-family: var(--font-mono); font-size: 14px; font-weight: 600; }
+.price-small  { font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+
+/* ─── Scrollbars ──────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--color-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-border-strong); }
+
+/* ─── Focus styles (accessible) ────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Remove default focus outline for mouse users, keep for keyboard */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(91, 140, 255, 0.3);
+  color: var(--color-text-1);
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+
+@keyframes ticker-slide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-scroll {
+  animation: ticker-slide 40s linear infinite;
+}
+.ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes bounce-dots {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%            { transform: scale(1);   opacity: 1; }
+}
+
+/* Animation utilities */
+.animate-fade-in   { animation: fade-in   var(--duration-slow) var(--ease-standard) both; }
+.animate-slide-up  { animation: slide-up  var(--duration-slow) var(--ease-standard) both; }
+.animate-slide-down{ animation: slide-down var(--duration-slow) var(--ease-standard) both; }
+.animate-sheet-up  { animation: sheet-up  var(--duration-slow) var(--ease-standard) both; }
+.animate-spin      { animation: spin 1s linear infinite; }
+
+/* Loading skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-elevated) 0%,
+    var(--color-border) 40%,
+    var(--color-bg-elevated) 80%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ─── Signal & status classes ──────────────────────────────────────────────── */
+
+.signal-long         { background: rgba(22,199,132,0.1);  border-color: rgba(22,199,132,0.3);  color: #16C784; }
+.signal-strong-long  { background: rgba(22,199,132,0.18); border-color: rgba(22,199,132,0.4);  color: #16C784; }
+.signal-weak-long    { background: rgba(22,199,132,0.07); border-color: rgba(22,199,132,0.2);  color: #6DDBB4; }
+.signal-short        { background: rgba(234,57,67,0.1);   border-color: rgba(234,57,67,0.3);   color: #EA3943; }
+.signal-strong-short { background: rgba(234,57,67,0.18);  border-color: rgba(234,57,67,0.4);   color: #EA3943; }
+.signal-weak-short   { background: rgba(234,57,67,0.07);  border-color: rgba(234,57,67,0.2);   color: #F07A82; }
+.signal-neutral      { background: rgba(139,152,169,0.1); border-color: rgba(139,152,169,0.3); color: #8B98A9; }
+
+/* ─── Utility classes ────────────────────────────────────────────────────────── */
+
+.glass {
+  background: rgba(13,18,27,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-elevated {
+  background: rgba(21,29,41,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glow-blue  { box-shadow: 0 0 16px rgba(91,140,255,0.2); }
+.glow-bull  { box-shadow: 0 0 16px rgba(22,199,132,0.2); }
+.glow-bear  { box-shadow: 0 0 16px rgba(234,57,67,0.2); }
+
+.row-hover:hover { background: rgba(255,255,255,0.025); }
+
+.pulse-live::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16C784;
+  margin-right: 6px;
+  animation: pulse-dot 2s infinite;
+}
+
+/* No-scrollbar utility */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ─── Responsive breakpoints (reference) ─────────────────────────────────────
+   mobile:  < 768px   (sm)
+   tablet:  768–1024px (md)
+   desktop: 1024–1440px (lg)
+   large:   > 1440px  (xl)
+──────────────────────────────────────────────────────────────────────────── */
