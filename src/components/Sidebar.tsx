@@ -8,6 +8,7 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
+  { id: "landing", label: "Home", icon: "⌂" },
   { id: "dashboard", label: "Dashboard", icon: "⬡" },
   { id: "markets", label: "Markets", icon: "◈" },
   { id: "signals", label: "Signals", icon: "◆", badge: "7" },

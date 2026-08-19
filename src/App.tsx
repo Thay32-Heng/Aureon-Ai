@@ -18,6 +18,7 @@ import Portfolio from "./pages/Portfolio";
 import Alerts from "./pages/Alerts";
 import Settings from "./pages/Settings";
 import DesignSystem from "./pages/DesignSystem";
+import Landing from "./pages/Landing";
 import StubPage from "./pages/StubPage";
 
 const pageMeta: Record<string, { title: string; description: string; icon: string }> = {
@@ -38,10 +39,19 @@ const pageMeta: Record<string, { title: string; description: string; icon: strin
 
 export default function App() {
   const isMobile = useIsMobile();
-  const [activePage, setActivePage] = useState("dashboard");
+  const [activePage, setActivePage] = useState("landing");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   if (isMobile) return <MobileApp />;
+
+  // Landing page renders full-screen — no dashboard shell
+  if (activePage === "landing") {
+    return (
+      <div style={{ height: "100%", overflowY: "auto" }}>
+        <Landing onEnterApp={() => setActivePage("dashboard")} />
+      </div>
+    );
+  }
 
   const pageTitle = activePage === "dashboard" ? "Dashboard" : (pageMeta[activePage]?.title ?? activePage);
 
